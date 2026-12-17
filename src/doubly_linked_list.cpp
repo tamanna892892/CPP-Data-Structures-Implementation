@@ -1,12 +1,12 @@
 #include <iostream>
 using namespace std;
 
-struct Node {
+struct DNode {
     int data;
-    Node* prev;
-    Node* next;
+    DNode* prev;
+    DNode* next;
 
-    Node(int value) {
+    DNode(int value) {
         data = value;
         prev = nullptr;
         next = nullptr;
@@ -15,7 +15,7 @@ struct Node {
 
 class DoublyLinkedList {
 private:
-    Node* head;
+    DNode* head;
 
 public:
     DoublyLinkedList() {
@@ -23,14 +23,14 @@ public:
     }
 
     void insert(int value) {
-        Node* newNode = new Node(value);
+        DNode* newNode = new DNode(value);
 
         if (head == nullptr) {
             head = newNode;
             return;
         }
 
-        Node* temp = head;
+        DNode* temp = head;
 
         while (temp->next != nullptr)
             temp = temp->next;
@@ -40,7 +40,7 @@ public:
     }
 
     void deleteValue(int value) {
-        Node* temp = head;
+        DNode* temp = head;
 
         while (temp != nullptr && temp->data != value)
             temp = temp->next;
@@ -60,7 +60,7 @@ public:
     }
 
     bool search(int value) {
-        Node* temp = head;
+        DNode* temp = head;
 
         while (temp != nullptr) {
             if (temp->data == value)
@@ -73,7 +73,7 @@ public:
     }
 
     void traverse() {
-        Node* temp = head;
+        DNode* temp = head;
 
         while (temp != nullptr) {
             cout << temp->data << " ";
@@ -84,10 +84,10 @@ public:
     }
 
     ~DoublyLinkedList() {
-        Node* temp = head;
+        DNode* temp = head;
 
         while (temp != nullptr) {
-            Node* nextNode = temp->next;
+            DNode* nextNode = temp->next;
             delete temp;
             temp = nextNode;
         }
