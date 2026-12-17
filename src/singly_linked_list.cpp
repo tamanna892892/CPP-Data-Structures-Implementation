@@ -1,11 +1,11 @@
 #include <iostream>
 using namespace std;
 
-struct Node {
+struct SNode {
     int data;
-    Node* next;
+    SNode* next;
 
-    Node(int value) {
+    SNode(int value) {
         data = value;
         next = nullptr;
     }
@@ -13,7 +13,7 @@ struct Node {
 
 class SinglyLinkedList {
 private:
-    Node* head;
+    SNode* head;
 
 public:
     SinglyLinkedList() {
@@ -21,14 +21,14 @@ public:
     }
 
     void insert(int value) {
-        Node* newNode = new Node(value);
+        SNode* newNode = new SNode(value);
 
         if (head == nullptr) {
             head = newNode;
             return;
         }
 
-        Node* temp = head;
+        SNode* temp = head;
         while (temp->next != nullptr) {
             temp = temp->next;
         }
@@ -39,13 +39,13 @@ public:
         if (head == nullptr) return;
 
         if (head->data == value) {
-            Node* temp = head;
+            SNode* temp = head;
             head = head->next;
             delete temp;
             return;
         }
 
-        Node* temp = head;
+        SNode* temp = head;
 
         while (temp->next != nullptr &&
                temp->next->data != value) {
@@ -53,14 +53,14 @@ public:
         }
 
         if (temp->next != nullptr) {
-            Node* nodeToDelete = temp->next;
+            SNode* nodeToDelete = temp->next;
             temp->next = nodeToDelete->next;
             delete nodeToDelete;
         }
     }
 
     bool search(int value) {
-        Node* temp = head;
+        SNode* temp = head;
 
         while (temp != nullptr) {
             if (temp->data == value) return true;
@@ -71,7 +71,7 @@ public:
     }
 
     void traverse() {
-        Node* temp = head;
+        SNode* temp = head;
 
         while (temp != nullptr) {
             cout << temp->data << " -> ";
@@ -83,7 +83,7 @@ public:
 
     ~SinglyLinkedList() {
         while (head != nullptr) {
-            Node* temp = head;
+            SNode* temp = head;
             head = head->next;
             delete temp;
         }
