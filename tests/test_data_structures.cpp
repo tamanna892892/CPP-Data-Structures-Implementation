@@ -27,6 +27,8 @@ void testSinglyLinkedList() {
     assert(list.search(30));
 
     cout << "Singly Linked List Test Passed\n";
+    cout << "Traversal: ";
+    list.traverse();
 }
 
 void testDoublyLinkedList() {
@@ -48,6 +50,8 @@ void testDoublyLinkedList() {
     assert(list.search(30));
 
     cout << "Doubly Linked List Test Passed\n";
+    cout << "Traversal: ";
+    list.traverse();
 }
 
 void testStack() {
@@ -66,6 +70,8 @@ void testStack() {
     assert(stack.search(20));
 
     cout << "Stack Test Passed\n";
+    cout << "Traversal: ";
+    stack.traverse();
 }
 
 void testQueue() {
@@ -84,13 +90,33 @@ void testQueue() {
     assert(!queue.search(10));
     assert(queue.search(20));
 
+    queue.insert(40);
+
+    assert(queue.search(40));
+
     cout << "Queue Test Passed\n";
+    cout << "Traversal: ";
+    queue.traverse();
+
+    // Check circular reuse of deleted positions
+    for (int i = 0; i < 100; i++) {
+        queue.insert(100 + i);
+        queue.deleteValue();
+    }
+
+    assert(queue.search(20));
 }
 
 int main() {
     testSinglyLinkedList();
+    cout << endl;
+
     testDoublyLinkedList();
+    cout << endl;
+
     testStack();
+    cout << endl;
+
     testQueue();
 
     cout << "\nAll Tests Passed Successfully!\n";
