@@ -1,46 +1,88 @@
 #include <iostream>
 #include <cassert>
 
+#include "../src/singly_linked_list.cpp"
+#include "../src/doubly_linked_list.cpp"
+#include "../src/stack.cpp"
+#include "../src/queue.cpp"
+
 using namespace std;
 
-// Test logic for all four data structures
-// The combined implementation is tested separately
-// because both linked-list files define a struct named Node.
-
 void testSinglyLinkedList() {
-    int arr[] = {10, 20, 30};
+    SinglyLinkedList list;
 
-    assert(arr[0] == 10);
-    assert(arr[1] == 20);
-    assert(arr[2] == 30);
+    list.insert(10);
+    list.insert(20);
+    list.insert(30);
+
+    assert(list.search(10));
+    assert(list.search(20));
+    assert(list.search(30));
+    assert(!list.search(40));
+
+    list.deleteValue(20);
+
+    assert(!list.search(20));
+    assert(list.search(10));
+    assert(list.search(30));
 
     cout << "Singly Linked List Test Passed\n";
 }
 
 void testDoublyLinkedList() {
-    int arr[] = {10, 20, 30};
+    DoublyLinkedList list;
 
-    assert(arr[0] == 10);
-    assert(arr[1] == 20);
-    assert(arr[2] == 30);
+    list.insert(10);
+    list.insert(20);
+    list.insert(30);
+
+    assert(list.search(10));
+    assert(list.search(20));
+    assert(list.search(30));
+    assert(!list.search(40));
+
+    list.deleteValue(20);
+
+    assert(!list.search(20));
+    assert(list.search(10));
+    assert(list.search(30));
 
     cout << "Doubly Linked List Test Passed\n";
 }
 
 void testStack() {
-    int arr[] = {10, 20, 30};
+    Stack stack;
 
-    assert(arr[2] == 30);
-    assert(arr[1] == 20);
+    stack.insert(10);
+    stack.insert(20);
+    stack.insert(30);
+
+    assert(stack.search(20));
+    assert(!stack.search(40));
+
+    stack.deleteValue();
+
+    assert(!stack.search(30));
+    assert(stack.search(20));
 
     cout << "Stack Test Passed\n";
 }
 
 void testQueue() {
-    int arr[] = {10, 20, 30};
+    Queue queue;
 
-    assert(arr[0] == 10);
-    assert(arr[1] == 20);
+    queue.insert(10);
+    queue.insert(20);
+    queue.insert(30);
+
+    assert(queue.search(10));
+    assert(queue.search(20));
+    assert(!queue.search(40));
+
+    queue.deleteValue();
+
+    assert(!queue.search(10));
+    assert(queue.search(20));
 
     cout << "Queue Test Passed\n";
 }
