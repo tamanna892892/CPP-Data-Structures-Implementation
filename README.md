@@ -13,90 +13,111 @@ Data Structures Implemented
 
 Features
 
-Each data structure provides:
+Each data structure supports:
 
 - Insertion
 - Deletion
 - Searching
 - Traversal
 
-Additional features:
+Additional Features:
 
 - Dynamic memory allocation for linked lists.
-- Destructors for releasing dynamically allocated memory.
-- Stack and Queue implemented using fixed-size arrays.
-- Basic assertion-based test file.
+- Destructors for memory cleanup.
+- Stack and Queue implemented using arrays.
+- Basic assertion-based testing.
 
 Project Structure
 
-CPP-Data-Structures-Implementation/
-│
-├── src/
-│   ├── singly_linked_list.cpp
-│   ├── doubly_linked_list.cpp
-│   ├── stack.cpp
-│   └── queue.cpp
-│
-├── tests/
-│   └── test_data_structures.cpp
-│
-├── docs/
-│   └── complexity.md
-│
-├── README.md
-└── .gitignore
+Main Folder: CPP-Data-Structures-Implementation
+
+Source Code Folder: src
+
+Files:
+
+- singly_linked_list.cpp
+- doubly_linked_list.cpp
+- stack.cpp
+- queue.cpp
+
+Testing Folder: tests
+
+File:
+
+- test_data_structures.cpp
+
+Documentation Folder: docs
+
+File:
+
+- complexity.md
+
+Other Files:
+
+- README.md
+- .gitignore
 
 Time Complexity
 
-Data Structure| Operation| Time Complexity
-Singly Linked List| Insert| O(n)
-Singly Linked List| Delete| O(n)
-Singly Linked List| Search| O(n)
-Singly Linked List| Traversal| O(n)
-Doubly Linked List| Insert| O(n)
-Doubly Linked List| Delete| O(n)
-Doubly Linked List| Search| O(n)
-Doubly Linked List| Traversal| O(n)
-Stack| Push| O(1)
-Stack| Pop| O(1)
-Stack| Search| O(n)
-Stack| Traversal| O(n)
-Queue| Enqueue| O(1)
-Queue| Dequeue| O(1)
-Queue| Search| O(n)
-Queue| Traversal| O(n)
+SINGLY LINKED LIST
+
+- Insert: O(n)
+- Delete: O(n)
+- Search: O(n)
+- Traversal: O(n)
+
+DOUBLY LINKED LIST
+
+- Insert: O(n)
+- Delete: O(n)
+- Search: O(n)
+- Traversal: O(n)
+
+STACK
+
+- Push: O(1)
+- Pop: O(1)
+- Search: O(n)
+- Traversal: O(n)
+
+QUEUE
+
+- Enqueue: O(1)
+- Dequeue: O(1)
+- Search: O(n)
+- Traversal: O(n)
 
 Space Complexity
 
-- Linked lists require O(n) storage space for n nodes.
-- Stack and Queue use fixed-size arrays with a capacity of 100 elements.
+- Linked lists require O(n) storage space.
+- Stack and Queue use arrays with a capacity of 100 elements.
 - Individual operations use O(1) auxiliary space.
 
 Technologies Used
 
 - Programming Language: C++
-- Concepts: Object-Oriented Programming, Pointers, Dynamic Memory Allocation
-- Testing: C++ Assertions
+- Object-Oriented Programming
+- Pointers
+- Dynamic Memory Allocation
+- C++ Assertions
 
 How to Compile
 
-Compile the source files individually using:
+Use the following command:
 
 g++ -std=c++17 -c src/singly_linked_list.cpp src/doubly_linked_list.cpp src/stack.cpp src/queue.cpp
 
 Testing
 
-The test file is available in:
+The test file is located in the tests folder.
 
-"tests/test_data_structures.cpp"
-
-The test integration is being finalized to verify the actual data structure implementations.
+File Name: test_data_structures.cpp
 
 Documentation
 
-Detailed time and space complexity information is available in:
+Detailed time and space complexity information is available in the docs folder.
 
-"docs/complexity.md"
+File Name: complexity.md
 
 Author
 
