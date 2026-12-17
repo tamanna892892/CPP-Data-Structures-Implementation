@@ -1,89 +1,97 @@
 #include <iostream>
 #include <cassert>
+
+#include "../src/singly_linked_list.cpp"
+#include "../src/doubly_linked_list.cpp"
+#include "../src/stack.cpp"
+#include "../src/queue.cpp"
+
 using namespace std;
 
-// Stack Testing
-void testStack() {
-    int stack[100];
-    int top = -1;
-
-    stack[++top] = 10;
-    stack[++top] = 20;
-
-    assert(top == 1);
-    assert(stack[top] == 20);
-
-    top--;
-    assert(stack[top] == 10);
-
-    cout << "Stack Test Passed\n";
-}
-
-// Queue Testing
-void testQueue() {
-    int queue[100];
-    int front = 0, rear = -1;
-
-    queue[++rear] = 10;
-    queue[++rear] = 20;
-
-    assert(queue[front] == 10);
-
-    front++;
-    assert(queue[front] == 20);
-
-    cout << "Queue Test Passed\n";
-}
-
-// Singly Linked List Testing
 void testSinglyLinkedList() {
-    struct Node {
-        int data;
-        Node* next;
-    };
+    SinglyLinkedList list;
 
-    Node* head = new Node{10, nullptr};
-    head->next = new Node{20, nullptr};
+    list.insert(10);
+    list.insert(20);
+    list.insert(30);
 
-    assert(head->data == 10);
-    assert(head->next->data == 20);
+    assert(list.search(10));
+    assert(list.search(20));
+    assert(list.search(30));
+    assert(!list.search(40));
 
-    Node* temp = head;
-    while (temp != nullptr) {
-        Node* next = temp->next;
-        delete temp;
-        temp = next;
-    }
+    list.deleteValue(20);
+
+    assert(!list.search(20));
+    assert(list.search(10));
+    assert(list.search(30));
 
     cout << "Singly Linked List Test Passed\n";
 }
 
-// Doubly Linked List Testing
 void testDoublyLinkedList() {
-    struct Node {
-        int data;
-        Node* prev;
-        Node* next;
-    };
+    DoublyLinkedList list;
 
-    Node* first = new Node{10, nullptr, nullptr};
-    Node* second = new Node{20, first, nullptr};
-    first->next = second;
+    list.insert(10);
+    list.insert(20);
+    list.insert(30);
 
-    assert(first->next->data == 20);
-    assert(second->prev->data == 10);
+    assert(list.search(10));
+    assert(list.search(20));
+    assert(list.search(30));
+    assert(!list.search(40));
 
-    delete second;
-    delete first;
+    list.deleteValue(20);
+
+    assert(!list.search(20));
+    assert(list.search(10));
+    assert(list.search(30));
 
     cout << "Doubly Linked List Test Passed\n";
 }
 
+void testStack() {
+    Stack stack;
+
+    stack.insert(10);
+    stack.insert(20);
+    stack.insert(30);
+
+    assert(stack.search(20));
+    assert(!stack.search(40));
+
+    stack.deleteValue();
+
+    assert(!stack.search(30));
+    assert(stack.search(20));
+
+    cout << "Stack Test Passed\n";
+}
+
+void testQueue() {
+    Queue queue;
+
+    queue.insert(10);
+    queue.insert(20);
+    queue.insert(30);
+
+    assert(queue.search(10));
+    assert(queue.search(20));
+    assert(!queue.search(40));
+
+    queue.deleteValue();
+
+    assert(!queue.search(10));
+    assert(queue.search(20));
+
+    cout << "Queue Test Passed\n";
+}
+
 int main() {
-    testStack();
-    testQueue();
     testSinglyLinkedList();
     testDoublyLinkedList();
+    testStack();
+    testQueue();
 
     cout << "\nAll Tests Passed Successfully!\n";
 
